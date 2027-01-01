@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Kori — Nuestro 2026 → 2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="hero">
+      <p class="tag">Huancayo ↔ Ayacucho · 31 Dic 2026</p>
+      <h1>Para Kori</h1>
+      <p class="subtitle">Dos sobres, un año entero de recuerdos y una medianoche por delante.</p>
+
+      <div class="countdown-grid" aria-label="Cuenta regresiva a la medianoche">
+        <div class="time-box"><strong id="cdDays">00</strong><span>Días</span></div>
+        <div class="time-box"><strong id="cdHours">00</strong><span>Horas</span></div>
+        <div class="time-box"><strong id="cdMins">00</strong><span>Min</span></div>
+        <div class="time-box"><strong id="cdSecs">00</strong><span>Seg</span></div>
+      </div>
+
+      <p id="previewBadge" class="preview-badge hidden">
+        MODO PRUEBA (?preview=1) · Quítalo antes de mandar el link final a Kori
+      </p>
+    </header>
+
+    <!-- DOS SOBRES SVG -->
+    <section class="envelopes-stage">
+      <!-- SOBRE 1 -->
+      <article class="mail-wrapper unlocked" id="env1Wrapper">
+        <div class="envelope" role="button" tabindex="0" aria-label="Abrir Sobre 1">
+          <div class="env-back"></div>
+
+          <div class="env-letter">
+            <span class="letter-eyebrow">2026</span>
+            <strong>Cierre de año</strong>
+            <small>Carta + Wrapped</small>
+          </div>
+
+          <svg class="env-front" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 160,108 0,200" fill="#2b2042" />
+            <polygon points="320,0 160,108 320,200" fill="#251b3a" />
+            <polygon points="0,200 160,96 320,200" fill="#32254d" />
+            <polyline points="0,0 160,108 320,0" fill="none" stroke="rgba(240,201,120,0.35)" stroke-width="1.5" />
+          </svg>
+
+          <svg class="env-flap" viewBox="0 0 320 115" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 320,0 160,112" fill="#3c2d5c" />
+            <polyline points="0,0 160,112 320,0" fill="none" stroke="rgba(240,201,120,0.5)" stroke-width="1.5" />
+          </svg>
+
+          <div class="wax-seal"><span>26</span></div>
+        </div>
+
+        <div class="env-caption">
+          <span class="pill">Disponible ya</span>
+          <h2>Sobre 1 · Cierre de 2026</h2>
+          <p>Primero lee tu carta de cierre y luego pasa al Wrapped.</p>
+          <button id="openEnv1Btn" class="btn-gold" type="button">Abrir Sobre 1</button>
+        </div>
+      </article>
+
+      <!-- SOBRE 2 -->
+      <article class="mail-wrapper locked" id="envelope2Card">
+        <div class="envelope" role="button" tabindex="0" aria-label="Sobre 2 bloqueado hasta las 00:00">
+          <div class="env-back"></div>
+
+          <div class="env-letter">
+            <span class="letter-eyebrow">00:00 · 2027</span>
+            <strong>Carta secreta</strong>
+            <small>Carta + 12 promesas + raspa</small>
+          </div>
+
+          <svg class="env-front" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 160,108 0,200" fill="#231a2e" />
+            <polygon points="320,0 160,108 320,200" fill="#1e1628" />
+            <polygon points="0,200 160,96 320,200" fill="#2a1f36" />
+            <polyline points="0,0 160,108 320,0" fill="none" stroke="rgba(240,201,120,0.22)" stroke-width="1.5" />
+          </svg>
+
+          <svg class="env-flap" viewBox="0 0 320 115" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 320,0 160,112" fill="#31243f" />
+            <polyline points="0,0 160,112 320,0" fill="none" stroke="rgba(240,201,120,0.3)" stroke-width="1.5" />
+          </svg>
+
+          <div class="wax-seal lock-seal" id="env2Seal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="env-caption">
+          <span id="env2Pill" class="pill lock">Bloqueado</span>
+          <h2>Sobre 2 · 00:00 del 2027</h2>
+          <p id="env2Status">Se desbloquea automáticamente a la medianoche (hora Perú).</p>
+          <button id="openEnv2Btn" class="btn-gold" type="button" disabled>Esperando las 00:00</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- CARTA DEL SOBRE 1 -->
+    <section id="letter2026Panel" class="letter-panel hidden">
+      <p class="tag center">Sobre 1 · Antes de empezar</p>
+      <h2 class="center">Carta de cierre de 2026</h2>
+      <div id="letter2026Body" class="letter-prose"></div>
+      <div class="center">
+        <button id="goToWrappedBtn" class="btn-gold" type="button">Continuar a nuestro Wrapped 2026 →</button>
+      </div>
+    </section>
+
+    <!-- WRAPPED 2026 -->
+    <section id="wrappedPanel" class="story-stage hidden" aria-label="Nuestro Wrapped 2026">
+      <div class="story-frame">
+        <div>
+          <div id="progressSegments" class="progress-segments"></div>
+          <div class="story-topbar">
+            <span id="chapterTag" class="tag">01 / 13</span>
+            <button id="closeWrappedBtn" class="btn-mini" type="button" aria-label="Cerrar Wrapped">✕</button>
+          </div>
+        </div>
+
+        <div id="slideContent" class="slide-body"></div>
+
+        <div class="story-nav">
+          <button id="prevSlide" class="btn-ghost" type="button">← Atrás</button>
+          <span id="slideCounter" class="counter">1 / 13</span>
+          <button id="nextSlide" class="btn-gold" type="button">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE 2 -->
+    <section id="letter2027Panel" class="letter-panel hidden">
+      <p class="tag center">¡Feliz Año Nuevo 2027!</p>
+      <h2 class="center">Primera carta del 2027</h2>
+      <div id="letter2027Body" class="letter-prose"></div>
+
+      <hr class="divider" />
+
+      <h3 class="center">12 promesas y planes para el 2027</h3>
+      <ol id="plansList" class="plans"></ol>
+
+      <hr class="divider" />
+
+      <h3 class="center">Raspa y gana de medianoche</h3>
+      <p class="coupon-note center">
+        Los primeros 8 cupones pueden usarse muchas veces; el último (<strong>"Te compro lo que quieras"</strong>)
+        es válido por <strong>1 solo uso</strong> y compras hasta <strong>S/ 500</strong>.
+      </p>
+      <div id="scratchGrid" class="scratch-grid"></div>
+      <div class="center">
+        <button id="resetScratchBtn" class="btn-ghost small" type="button">Volver a cubrir todos</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox para ver cualquier foto completa sin recorte -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="closeLightboxBtn" class="btn-mini lightbox-close" type="button" aria-label="Cerrar foto">✕</button>
+    <img id="lightboxImg" alt="Vista completa" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
